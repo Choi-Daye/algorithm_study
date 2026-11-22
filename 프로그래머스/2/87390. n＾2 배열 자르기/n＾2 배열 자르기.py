@@ -8,13 +8,12 @@ def solution(n, left, right):
         for j in range(n):
             if i == first_row and j < first_col:
                 continue
+            if i == last_row and j > last_col:
+                break
+            
+            if i > j:
+                answer.append(i+1)
             else:
-                if i > j:
-                    answer.append(i+1)
-                    if i == last_row and j == last_col:
-                        break
-                else:
-                    answer.append(j+1)
-                    if i == last_row and j == last_col:
-                        break
+                answer.append(j+1)
+                
     return answer
