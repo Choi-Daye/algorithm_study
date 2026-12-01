@@ -9,8 +9,6 @@ def solution(arr1, arr2):
             l.append(arr2[j][i])
         trans_arr2.append(l)
         
-    print(trans_arr2)
-        
     for a1_i, a1 in enumerate(arr1):
         for a2_i, a2 in enumerate(trans_arr2):
             num = 0
