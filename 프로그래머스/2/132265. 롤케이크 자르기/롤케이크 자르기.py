@@ -1,23 +1,16 @@
+from collections import Counter
+
 def solution(topping):
     cnt = 0
-    a, b = {}, {}
+    left, right = Counter(), Counter(topping)
     
-    for t in topping:
-        if t in a:
-            a[t] += 1
-        else:
-            a[t] = 1
-    
-    for i in range(len(topping)):
-        if topping[i] in b:
-            b[topping[i]] += 1
-        else:
-            b[topping[i]] = 1
-            
-        a[topping[i]] -= 1
-        if a[topping[i]] == 0:
-            a.pop(topping[i])
+    for i in range(len(topping) - 1):
+        t = topping[i]
+        left[t] += 1
+        right[t] -= 1
+        if right[t] == 0:
+            del right[t]
         
-        if len(a) == len(b):
+        if len(right) == len(left):
             cnt += 1
     return cnt
